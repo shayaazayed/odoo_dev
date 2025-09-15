@@ -1081,15 +1081,17 @@ class PropertySale(models.Model):
         &lt;field name="model"&gt;sale.order&lt;/field&gt;
         &lt;field name="inherit_id" ref="sale.view_order_form" /&gt;
         &lt;field name="arch" type="xml"&gt;
-            &lt;!-- إضافة حقل بعد partner_id --&gt;
+            &lt;!-- إضافة أكثر من حقل بعد partner_id --&gt;
             &lt;field name="partner_id" position="after"&gt;
                 &lt;field name="property_id"/&gt;
-            &lt;/field&gt;
+                &lt;field name="write_uid"/&gt;
+            &lt;/field&gt;</search>
             
             &lt;!-- أو باستخدام xpath --&gt;
             &lt;xpath expr="//field[@name='partner_id']" position="after"&gt;
                 &lt;field name="property_id"/&gt;
-            &lt;/xpath&gt;
+                &lt;field name="write_uid"/&gt;
+            &lt;/xpath&gt;</search>
             
             &lt;!-- إضافة تبويب جديد --&gt;
             &lt;notebook position="inside"&gt;
@@ -1104,6 +1106,8 @@ class PropertySale(models.Model):
     &lt;/record&gt;
 &lt;/odoo&gt;</pre>
             </div>
+
+            
 
             <h3>مواضع التعديل المتاحة:</h3>
             <ul>
@@ -1128,15 +1132,17 @@ class PropertySale(models.Model):
                             <p><strong>الاستخدام:</strong> لإضافة حقول جديدة بجانب حقول موجودة</p>
                             
                             <div class="code-block">
-<pre>&lt;!-- إضافة حقل جديد بعد partner_id --&gt;
+<pre>&lt;!-- إضافة أكثر من حقل جديد بعد partner_id --&gt;
 &lt;field name="partner_id" position="after"&gt;
     &lt;field name="property_id"/&gt;
-&lt;/field&gt;
+    &lt;field name="write_uid"/&gt;
+&lt;/field&gt;</search>
 
 &lt;!-- إضافة حقل جديد قبل partner_id --&gt;
 &lt;field name="partner_id" position="before"&gt;
     &lt;field name="custom_field"/&gt;
-&lt;/field&gt;</pre>
+&lt;/field&gt;</search>
+</search_and_replace></pre>
                             </div>
 
                             <div class="pros-cons">
@@ -1170,10 +1176,12 @@ class PropertySale(models.Model):
                             <p><strong>الاستخدام:</strong> للوصول إلى أي عنصر في الـ view باستخدام مسار XML</p>
                             
                             <div class="code-block">
-<pre>&lt;!-- إضافة حقل باستخدام xpath --&gt;
+<pre>&lt;!-- إضافة أكثر من حقل باستخدام xpath --&gt;
 &lt;xpath expr="//field[@name='partner_id']" position="after"&gt;
     &lt;field name="property_id"/&gt;
-&lt;/xpath&gt;
+    &lt;field name="write_uid"/&gt;
+&lt;/xpath&gt;</search></search>
+</search_and_replace>
 
 &lt;!-- إضافة تبويب جديد --&gt;
 &lt;xpath expr="//notebook" position="inside"&gt;
@@ -1254,7 +1262,391 @@ class PropertySale(models.Model):
                         </div>
                     </div>
                 </div>
+<!-- ...existing code... -->
+<!-- ...existing code... -->
 
+        <!-- قسم البناء الأساسي للـ Inheritance في Odoo -->
+        <div class="card">
+            <h2>📄 البناء الأساسي لتعريف الوراثة في الـ Views</h2>
+            <p>
+                هذا هو البناء الأساسي لأي عملية وراثة (Inheritance) في واجهات Odoo. يجب عليك دائماً استخدام هذا الهيكل عند تعديل أو توسيع أي View:
+            </p>
+            <div class="code-block">
+<pre>&lt;record id="" model="ir.ui.view"&gt;
+    &lt;field name="name"&gt;&lt;/field&gt;
+    &lt;field name="model"&gt;&lt;/field&gt;
+    &lt;field name="inherit_id" ref=""/&gt;
+    &lt;field name="arch" type="xml"&gt;
+        ------
+        ------
+        ------
+        ------
+        ------
+    &lt;/field&gt;
+&lt;/record&gt;
+</pre>
+            </div>
+            <div class="note">
+                <h4>💡 شرح:</h4>
+                <ul>
+                    <li><strong>id:</strong> معرف السجل الجديد (يجب أن يكون فريدًا).</li>
+                    <li><strong>model:</strong> دائماً <code>ir.ui.view</code> عند تعديل الواجهات.</li>
+                    <li><strong>name:</strong> اسم وصفي للتعديل.</li>
+                    <li><strong>inherit_id:</strong> يحدد الـ View الأصلي الذي سيتم تعديله (باستخدام <code>ref</code>).</li>
+                    <li><strong>arch:</strong> يحتوي على تعديلاتك باستخدام <code>&lt;field&gt;</code> أو <code>&lt;xpath&gt;</code>.</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- ...existing code... -->
+        <!-- قسم خاص بطريقة field في الوراثة -->
+        <div class="card">
+            <h2>🟩 التوسعة باستخدام <code>&lt;field&gt;</code> في View Inheritance</h2>
+            <div class="image-container">
+                <img src="assets/images/image3.png" alt="مثال على استخدام field في الوراثة" class="inheritance-image">
+            </div>
+            <p>
+                يمكنك استخدام عنصر <code>&lt;field&gt;</code> في ملفات XML لإضافة حقول جديدة أو حتى عناصر HTML مثل <code>&lt;h1&gt;</code> أو <code>&lt;group&gt;</code> أو أكثر من حقل دفعة واحدة في أي مكان داخل الـ view.<br>
+                هذه الطريقة سهلة وسريعة وتسمح لك بإضافة عناصر متنوعة بعد أو قبل أي حقل موجود.
+            </p>
+            <div class="code-block">
+<pre>&lt;odoo&gt;
+   &lt;record id="view_order_form_inherit" model="ir.ui.view"&gt;
+      &lt;field name="name"&gt;view order form&lt;/field&gt;
+      &lt;field name="model"&gt;sale.order&lt;/field&gt;
+      &lt;field name="inherit_id" ref="sale.view_order_form" /&gt;
+      &lt;field name="arch" type="xml"&gt;
+          &lt;!-- إضافة حقل جديد بعد partner_id --&gt;
+          &lt;field name="partner_id" position="after"&gt;
+              &lt;field name="property_id"/&gt;
+          &lt;/field&gt;
+          &lt;!-- إضافة عناصر متنوعة بعد payment_term_id --&gt;
+          &lt;field name="payment_term_id" position="after"&gt;
+              &lt;h1&gt;Date&lt;/h1&gt;
+              &lt;group&gt;
+                  &lt;field name="write_uid"/&gt;
+                  &lt;field name="write_date"/&gt;
+              &lt;/group&gt;
+          &lt;/field&gt;
+      &lt;/field&gt;
+   &lt;/record&gt;
+&lt;/odoo&gt;
+</pre>
+            </div>
+            <div class="note">
+                <h4>💡 شرح</h4>
+                <ul>
+                    <li>يمكنك إضافة أكثر من <strong>حقل</strong> دفعة واحدة داخل نفس عنصر <code>&lt;field&gt;</code>.</li>
+                    <li>يمكنك أيضاً إضافة عناصر <strong>HTML</strong> مثل <code>&lt;h1&gt;</code> أو <code>&lt;group&gt;</code> لهيكلة العرض.</li>
+                    <li>هذه الطريقة مناسبة للتعديلات البسيطة والسريعة على الواجهات.</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- ...existing code... -->
+ <!-- ...existing code... -->
+
+        <!-- قسم خاص بطريقة xpath في الوراثة -->
+        <div class="card">
+            <h2>🟦 التوسعة باستخدام <code>&lt;xpath&gt;</code> في View Inheritance</h2>
+            <div class="image-container">
+                <img src="assets/images/image4.png" alt="مثال على استخدام xpath في الوراثة" class="inheritance-image">
+            </div>
+            <p>
+                باستخدام <code>&lt;xpath&gt;</code> يمكنك التعديل على أي مستوى في هيكل الـ view (مثل <code>group</code>، <code>page</code>، <code>notebook</code>، <code>header</code> وغيرها) وليس فقط بجانب حقل معين.(👆)<br>
+                <strong>expr="..."</strong> يحدد المسار (path) للوصول إلى العنصر المطلوب تعديله بدقة.
+            </p>
+            <div class="code-block">
+<pre>&lt;odoo&gt;
+   &lt;record id="view_order_form_inherit" model="ir.ui.view"&gt;
+      &lt;field name="name"&gt;view order form&lt;/field&gt;
+      &lt;field name="model"&gt;sale.order&lt;/field&gt;
+      &lt;field name="inherit_id" ref="sale.view_order_form" /&gt;
+      &lt;field name="arch" type="xml"&gt;
+          &lt;xpath expr="//form//sheet" position="inside"&gt;
+              &lt;group&gt;
+                    &lt;field name="write_uid"/&gt;
+                    &lt;field name="write_date"/&gt;
+              &lt;/group&gt;
+          &lt;/xpath&gt;
+      &lt;/field&gt;
+   &lt;/record&gt;
+&lt;/odoo&gt;
+</pre>
+            </div>
+            <div class="note">
+                <h4>💡 الفرق بين <code>&lt;field&gt;</code> و <code>&lt;xpath&gt;</code>:</h4>
+                <ul>
+                    <li>
+                        <strong>&lt;field&gt;:</strong> مناسب عند الإضافة بجانب حقل معين فقط (قبل أو بعد أو استبدال حقل).
+                    </li>
+                    <li>
+                        <strong>&lt;xpath&gt;:</strong> أقوى لأنه يسمح بالتعامل مع أي مستوى في الهيكل (مثل <code>group</code>، <code>page</code>، <code>notebook</code>، <code>header</code>...) ويتيح لك تحديد العنصر بدقة باستخدام <code>expr="..."</code>.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+<!-- ...existing code... -->
+ <!-- ...existing code... -->
+
+        <!-- قسم توضيحي لمسارات Xpath الكاملة أو اسم الحقل فقط -->
+        <div class="card">
+            <h2>🟧 استخدام Xpath بمسار كامل أو باسم الحقل فقط</h2>
+            <div class="image-container">
+                <img src="assets/images/image5.png" alt="توضيح Xpath كامل أو اسم الحقل" class="inheritance-image">
+            </div>
+            <p>
+                عند استخدام <code>&lt;xpath&gt;</code> في Odoo يمكنك تحديد العنصر المستهدف بطريقتين:<br>
+                <strong>1. المسار الكامل (Full Path):</strong> يحدد مكان العنصر بدقة داخل الهيكل.<br>
+                <strong>2. اسم الحقل فقط:</strong> إذا كان اسم الحقل فريدًا في الـ view، يمكنك الاكتفاء به للوصول السريع.
+            </p>
+            <div class="code-block">
+<pre>&lt;odoo&gt;
+   &lt;record id="view_order_form_inherit" model="ir.ui.view"&gt;
+      &lt;field name="name"&gt;view order form&lt;/field&gt;
+      &lt;field name="model"&gt;sale.order&lt;/field&gt;
+      &lt;field name="inherit_id" ref="sale.view_order_form" /&gt;
+      &lt;field name="arch" type="xml"&gt;
+          &lt;!-- مثال باستخدام المسار الكامل (معلق) --&gt;
+          &lt;!-- &lt;xpath expr="//form//sheet//notebook//page[2]//group[1]//field[@name='tag_ids']" position="after"&gt; --&gt;
+          &lt;!-- مثال باستخدام اسم الحقل فقط --&gt;
+          &lt;xpath expr="//sheet//field[@name='tag_ids']" position="after"&gt;
+                &lt;field name="write_uid"/&gt;
+                &lt;field name="write_date"/&gt;
+          &lt;/xpath&gt;
+      &lt;/field&gt;
+   &lt;/record&gt;
+&lt;/odoo&gt;
+</pre>
+            </div>
+            <div class="note">
+                <h4>💡 ملاحظة:</h4>
+                <ul>
+                    <li>استخدم <strong>المسار الكامل</strong> إذا كان هناك أكثر من عنصر بنفس الاسم أو إذا أردت تحديد عنصر بدقة في مكان معين.</li>
+                    <li>استخدم <strong>اسم الحقل فقط</strong> إذا كان الحقل فريدًا في الـ view لتسهيل الكتابة وتسريع التطوير.</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- ...existing code... -->
+ <!-- ...existing code... -->
+
+        <!-- قسم إضافة صفحة جديدة داخل الـ notebook باستخدام Xpath -->
+        <div class="card">
+            <h2>🟨 إضافة صفحة جديدة (Page) داخل الـ notebook باستخدام Xpath</h2>
+            <div class="image-container">
+                <img src="assets/images/image6.png" alt="إضافة صفحة جديدة داخل notebook" class="inheritance-image">
+            </div>
+            <p>
+                يمكنك استخدام <code>&lt;xpath&gt;</code> لإضافة صفحة (Tab) جديدة داخل عنصر <code>notebook</code> في الـ view.<br>
+                هذا مفيد لتنظيم الحقول في تبويبات منفصلة لسهولة الاستخدام.
+            </p>
+            <div class="code-block">
+<pre>&lt;odoo&gt;
+   &lt;record id="view_order_form_inherit" model="ir.ui.view"&gt;
+      &lt;field name="name"&gt;view order form&lt;/field&gt;
+      &lt;field name="model"&gt;sale.order&lt;/field&gt;
+      &lt;field name="inherit_id" ref="sale.view_order_form" /&gt;
+      &lt;field name="arch" type="xml"&gt;
+          &lt;field name="partner_id" position="after"&gt;
+              &lt;field name="property_id"/&gt;
+          &lt;/field&gt;
+          &lt;xpath expr="//notebook" position="inside"&gt;
+                &lt;page string="Extend Page Example"&gt;
+                   &lt;group&gt;
+                         &lt;field name="write_uid"/&gt;
+                        &lt;field name="write_date"/&gt;
+                   &lt;/group&gt;
+                &lt;/page&gt;
+          &lt;/xpath&gt;
+      &lt;/field&gt;
+   &lt;/record&gt;
+&lt;/odoo&gt;
+</pre>
+            </div>
+            <div class="note">
+                <h4>💡 ملاحظة:</h4>
+                <ul>
+                    <li>يمكنك إضافة أكثر من <strong>page</strong> داخل <strong>notebook</strong> لتنظيم الحقول حسب الحاجة.</li>
+                    <li>استخدام <code>position="inside"</code> مع <code>//notebook</code> يضيف الصفحة في نهاية التبويبات.</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- ...existing code... -->
+ <!-- ...existing code... -->
+
+        <!-- قسم إضافة حقول في List View -->
+        <div class="card">
+            <h2>🟩 إضافة حقول في List View (عرض القائمة)</h2>
+            <p>
+                يمكنك أيضًا إضافة أو تعديل الحقول في <strong>List View</strong> بنفس طريقة الوراثة في Odoo، سواء باستخدام <code>&lt;field&gt;</code> أو <code>&lt;xpath&gt;</code>.<br>
+                المثال التالي يوضح كيفية إضافة حقول بعد حقل موجود في قائمة العروض (Quotation List):
+            </p>
+            <div class="code-block">
+<pre>&lt;record id="view_order_list_inherit" model="ir.ui.view"&gt;
+    &lt;field name="name"&gt;view order list&lt;/field&gt;
+    &lt;field name="model"&gt;sale.order&lt;/field&gt;
+    &lt;field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/&gt;
+    &lt;field name="arch" type="xml"&gt;
+        &lt;!-- إضافة حقل بعد name --&gt;
+        &lt;field name="name" position="after"&gt;
+            &lt;field name="write_uid"/&gt;
+        &lt;/field&gt;
+        &lt;!-- إضافة حقل بعد write_uid باستخدام xpath --&gt;
+        &lt;xpath expr="//field[@name='write_uid']" position="after"&gt;
+            &lt;field name="write_date"/&gt;
+        &lt;/xpath&gt;
+    &lt;/field&gt;
+&lt;/record&gt;
+</pre>
+            </div>
+            <div class="note">
+                <h4>💡 ملاحظة:</h4>
+                <ul>
+                    <li>يمكنك استخدام نفس تقنيات الوراثة (<code>&lt;field&gt;</code> أو <code>&lt;xpath&gt;</code>) في <strong>list view</strong> كما في <strong>form view</strong>.</li>
+                    <li>يفضل استخدام <code>&lt;xpath&gt;</code> إذا كان هناك أكثر من حقل بنفس الاسم أو لتحديد مكان دقيق.</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- ...existing code... -->
+ <!-- ...existing code... -->
+
+        <!-- قسم إضافة زر في الـ Header باستخدام Xpath -->
+        <div class="card">
+            <h2>🟦 إضافة زر في الـ Header باستخدام Xpath</h2>
+            <p>
+                يمكنك إضافة زر مخصص في شريط الأدوات (Header) لأي نموذج في Odoo باستخدام <code>&lt;xpath&gt;</code> وتحديد المسار <code>//header</code>.<br>
+                هذا مفيد لإضافة أزرار إجراءات (Actions) مثل تأكيد أو إلغاء أو تنفيذ عمليات مخصصة.
+            </p>
+            <div class="code-block">
+<pre>&lt;odoo&gt;
+   &lt;record id="view_order_form_inherit" model="ir.ui.view"&gt;
+      &lt;field name="name"&gt;view order form&lt;/field&gt;
+      &lt;field name="model"&gt;sale.order&lt;/field&gt;
+      &lt;field name="inherit_id" ref="sale.view_order_form" /&gt;
+      &lt;field name="arch" type="xml"&gt;
+          &lt;field name="partner_id" position="after"&gt;
+              &lt;field name="property_id"/&gt;
+          &lt;/field&gt;
+          &lt;xpath expr="//notebook" position="inside"&gt;
+                &lt;page string="Extend Page Example"&gt;
+                   &lt;group&gt;
+                         &lt;field name="write_uid"/&gt;
+                        &lt;field name="write_date"/&gt;
+                   &lt;/group&gt;
+                &lt;/page&gt;
+          &lt;/xpath&gt;
+          &lt;xpath expr="//header" position="inside"&gt;
+              &lt;button name="action_confirm" string="Inside Button" type="object"/&gt;
+          &lt;/xpath&gt;
+      &lt;/field&gt;
+   &lt;/record&gt;
+&lt;/odoo&gt;
+</pre>
+            </div>
+            <div class="note">
+                <h4>💡 شرح:</h4>
+                <ul>
+                    <li>يمكنك إضافة زر جديد في الـ <strong>header</strong> لأي نموذج.</li>
+                    <li>حدد <code>name</code> ليكون اسم الدالة التي ستنفذ عند الضغط على الزر.</li>
+                    <li>حدد <code>string</code> ليكون نص الزر الظاهر للمستخدم.</li>
+                    <li>حدد <code>type="object"</code> لتنفيذ دالة بايثون في الموديل.</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- ...existing code... -->
+ <!-- ...existing code... -->
+
+        <!-- قسم حذف عنصر أو حقل من الفورم -->
+        <div class="card">
+            <h2>🗑️ حذف عنصر أو حقل من الفورم</h2>
+            <p>
+                إذا أردت <strong>حذف حقل أو عنصر</strong> من الـ form view أو أي واجهة في Odoo، يمكنك استخدام <code>position="replace"</code> مع عنصر <code>&lt;field&gt;</code> أو <code>&lt;xpath&gt;</code>، وتركه فارغًا.<br>
+                المثال التالي يحذف الحقل <code>payment_term_id</code> من النموذج:
+            </p>
+            <div class="code-block">
+<pre>&lt;field name="payment_term_id" position="replace"/&gt;</pre>
+            </div>
+            <div class="note">
+                <h4>💡 شرح:</h4>
+                <ul>
+                    <li>عند استخدام <code>position="replace"</code> بدون محتوى، سيتم حذف العنصر المستهدف من الواجهة.</li>
+                    <li>يمكنك أيضًا استخدام <code>&lt;xpath&gt;</code> مع <code>position="replace"</code> لنفس الغرض.</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- ...existing code... -->
+ <!-- ...existing code... -->
+
+        <!-- قسم حذف أو استبدال عنصر أو حقل من الفورم -->
+        <div class="card">
+            <h2>🗑️ حذف أو استبدال عنصر/حقل من الفورم</h2>
+            <p>
+                إذا أردت <strong>حذف</strong> حقل أو عنصر من الـ form view أو أي واجهة في Odoo، استخدم <code>position="replace"</code> مع عنصر <code>&lt;field&gt;</code> أو <code>&lt;xpath&gt;</code> وبدون محتوى ليتم الحذف.<br>
+                أما إذا أردت <strong>استبدال</strong> الحقل أو العنصر بمحتوى جديد، يمكنك وضع العناصر الجديدة بداخله كما في المثال التالي:
+            </p>
+            <div class="code-block">
+<pre>&lt;!-- حذف الحقل فقط --&gt;
+&lt;field name="payment_term_id" position="replace"/&gt;
+
+&lt;!-- استبدال الحقل بعناصر جديدة --&gt;
+&lt;field name="payment_term_id" position="replace"&gt;
+    &lt;field name="payment_term_id" required="1"/&gt;
+    &lt;field name="write_uid"/&gt;
+&lt;/field&gt;
+</pre>
+            </div>
+            <div class="note">
+                <h4>💡 شرح:</h4>
+                <ul>
+                    <li>عند استخدام <code>position="replace"</code> بدون محتوى، سيتم حذف العنصر المستهدف من الواجهة.</li>
+                    <li>عند وضع عناصر جديدة داخل <code>replace</code> سيتم استبدال العنصر الأصلي بهذه العناصر.</li>
+                </ul>
+            </div>
+        </div>
+
+<!-- ...existing code... -->
+ <!-- ...existing code... -->
+
+        <!-- قسم تعديل خصائص الحقول باستخدام attributes -->
+        <div class="card">
+            <h2>📝 تعديل خصائص الحقول باستخدام <code>attributes</code></h2>
+            <p>
+                يمكنك تعديل خصائص أي حقل في الـ view باستخدام <code>position="attributes"</code> مع عنصر <code>&lt;field&gt;</code> أو <code>&lt;xpath&gt;</code>.<br>
+                يمكنك إضافة أو تعديل خصائص مثل <code>required</code>، <code>readonly</code>، <code>invisible</code>، <code>attrs</code>، <code>domain</code> وغيرها.
+            </p>
+            <div class="code-block">
+<pre>&lt;!-- باستخدام field --&gt;
+&lt;field name="name" position="attributes"&gt;
+    &lt;attribute name="required"&gt;1&lt;/attribute&gt;
+    &lt;attribute name="readonly"&gt;1&lt;/attribute&gt;
+&lt;/field&gt;
+
+&lt;!-- أو باستخدام xpath --&gt;
+&lt;xpath expr="//field[@name='name']" position="attributes"&gt;
+    &lt;attribute name="required"&gt;1&lt;/attribute&gt;
+    &lt;attribute name="readonly"&gt;1&lt;/attribute&gt;
+&lt;/xpath&gt;
+</pre>
+            </div>
+            <div class="note">
+                <h4>💡 شرح:</h4>
+                <ul>
+                    <li>يمكنك تعديل أي خاصية من خصائص الحقل مباشرة في الـ view.</li>
+                    <li>مثال على خصائص يمكن تعديلها: <code>required</code>، <code>readonly</code>، <code>invisible</code>، <code>attrs</code>، <code>domain</code> ...إلخ.</li>
+                    <li>مثال آخر:<br>
+                        <code>&lt;field name="name" required="1" readonly="1" invisible="1" attrs="..." domain="..."/&gt;</code>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+<!-- ...existing code...>
                 <div class="best-practices-view">
                     <h4>💡 أفضل الممارسات لـ View Inheritance</h4>
                     <ul>
@@ -1566,7 +1958,7 @@ https://your-odoo-instance.com/web?debug=1&debug=assets</pre>
             <div class="practical-example">
                 <h3>مثال عملي: إضافة حقول Property في Sales Order</h3>
                 <div class="image-container">
-                    <img src="assets/images/image.png" alt="مثال عملي على View Inheritance في Sales Order" class="inheritance-image">
+                    <img src="assets/images/image2.png" alt="مثال عملي على View Inheritance في Sales Order" class="inheritance-image">
                 </div>
                 <p class="image-caption">هذا المثال يوضح كيف تم إضافة حقول Property إلى نموذج Sales Order باستخدام View Inheritance</p>
             </div>
